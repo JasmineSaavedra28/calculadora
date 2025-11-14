@@ -1,20 +1,19 @@
 /*
- * CALCULADORA - PARADIGMA ESTRUCTURADO
- * C++ - Stage I
+ * CALCULADORA ESTRUCTURADA - IMPLEMENTACIÓN
+ * Paradigma Estructurado en C++
  * 
- * Características del paradigma estructurado:
- * - Funciones como procedimientos principales
- * - Variables globales o parámetros por valor
- * - Estructura secuencial: entrada-proceso-salida
- * - Sin encapsulación ni abstracción de datos
+ * Esta implementación contiene todas las funciones y lógica
+ * de la calculadora usando el paradigma estructurado
  */
 
 #include <iostream>
 #include <string>
+#include <cmath>
+#include "calculator_estructurada.h"
 
 using namespace std;
 
-// Variables globales 
+// Variables globales (característico del paradigma estructurado)
 double resultado = 0.0;
 string operacion_actual = "";
 
@@ -63,32 +62,47 @@ void multiplicar() {
 
 void dividir() {
     double numero;
-    cout << "Ingrese el número divisor: ";
+    cout << "Ingrese el número a dividir: ";
     cin >> numero;
-    if (numero != 0) {
+    
+    if (numero == 0) {
+        cout << "Error: No se puede dividir por cero" << endl;
+    } else {
         resultado = resultado / numero;
         operacion_actual += " / " + to_string(numero);
         cout << "Resultado: " << resultado << endl;
-    } else {
-        cout << "Error: División por cero" << endl;
     }
 }
 
-// Función principal que controla el flujo
-void calculadora_principal() {
-    int opcion;
-    
-    cout << "Calculadora en Paradigma Estructurado" << endl;
+void nuevo_calculo() {
+    cout << "\n--- Nuevo Cálculo ---" << endl;
     cout << "Ingrese el valor inicial: ";
     cin >> resultado;
     operacion_actual = to_string(resultado);
+    cout << "Cálculo iniciado con: " << resultado << endl;
+}
+
+void pausar() {
+    cout << "\nPresione Enter para continuar...";
+    cin.ignore();
+    cin.get();
+}
+
+// Función principal de la calculadora
+void calculadora_principal() {
+    int opcion;
+    
+    cout << "¡Bienvenido a la Calculadora Estructurada!" << endl;
+    cout << "Programa principal para paradigma estructurado en C++" << endl;
+    
+    nuevo_calculo(); // Inicializar primer cálculo
     
     do {
         mostrar_menu();
-        cout << "Seleccione opción (1-6): ";
+        cout << "Seleccione una opción: ";
         cin >> opcion;
         
-        switch(opcion) {
+        switch (opcion) {
             case 1:
                 sumar();
                 break;
@@ -102,40 +116,40 @@ void calculadora_principal() {
                 dividir();
                 break;
             case 5:
-                cout << "Nuevo cálculo" << endl;
-                cout << "Ingrese el valor inicial: ";
-                cin >> resultado;
-                operacion_actual = to_string(resultado);
+                nuevo_calculo();
                 break;
             case 6:
-                cout << "¡Gracias por usar la calculadora!" << endl;
+                cout << "¡Gracias por usar la calculadora estructurada!" << endl;
                 cout << "Expresión final: " << operacion_actual << " = " << resultado << endl;
                 break;
             default:
-                cout << "Opción inválida" << endl;
+                cout << "Opción inválida. Intente nuevamente." << endl;
+                break;
         }
+        
+        if (opcion != 6) {
+            pausar();
+        }
+        
     } while (opcion != 6);
-}
-
-// Función principal (punto de entrada)
-int main() {
-    calculadora_principal();
-    return 0;
 }
 
 /*
  * ANÁLISIS DEL PARADIGMA ESTRUCTURADO:
  * 
  * Ventajas:
- * - Simple de entender y seguir
- * - Ejecución lineal y predecible
- * - Fácil de depurar para problemas simples
+ * - Simplicidad: código directo y fácil de entender
+ * - Curva de aprendizaje baja
+ * - No hay overhead de memoria
+ * - Ideal para proyectos pequeños
+ * - Flujo lógico claro
  * 
  * Desventajas:
- * - Difícil de mantener con código extenso
  * - Variables globales pueden causar problemas
- * - Código repetitivo (estructura similar en todas las funciones)
- * - Difícil agregar nuevas funcionalidades sin modificar existentes
+ * - Difícil mantener y escalar
+ * - No reutilización de código
+ * - Gestión de estado compleja
+ * - Difícil de depurar en proyectos grandes
  * 
- * Uso típico: Programas pequeños, scripts, operaciones básicas
+ * Uso típico: Scripts, programas simples, sistemas embebidos
  */

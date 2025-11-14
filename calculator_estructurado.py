@@ -8,7 +8,7 @@
 # - Sin encapsulación ni abstracción de datos
 # - Uso de listas/diccionarios como estructuras simples de datos
 
-# Variables globales 
+# Variables globales (característico del paradigma estructurado)
 resultado = 0.0
 operacion_actual = ""
 historial_operaciones = []

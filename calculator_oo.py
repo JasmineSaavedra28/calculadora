@@ -330,6 +330,12 @@ Comparación Python vs C++ OO:
 - ⚠️ Menos control sobre el rendimiento
 - ⚠️ Posibles problemas de referencias circulares
 
+Patrones aplicados:
+- 🎯 Factory Pattern: para crear diferentes tipos de calculadoras
+- 🎯 Strategy Pattern: diferentes implementaciones de operaciones
+- 🎯 Template Method: estructura común en CalculadoraBase
+- 🎯 Dependency Injection: ControladorCalculadora recibe calculadora
+- 🎯 Polymorphism: diferentes tipos de calculadora, misma interfaz
 
 Uso típico: Aplicaciones empresariales, sistemas complejos, desarrollo escalable
 """
